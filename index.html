@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yearbook SMK — Angkatan 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-soft: #0f172a;
+      --card: rgba(17, 25, 44, 0.72);
+      --card-hover: rgba(25, 36, 62, 0.9);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-soft: #fcd34d;
+      --cyan: #38bdf8;
+      --purple: #a78bfa;
+      --radius: 20px;
+      --nav-h: 72px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animated Ambient Background */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.25;
+      animation: floatBlob 16s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 480px; height: 480px; background: #2563eb; top: -120px; left: -120px; }
+    .blob-2 { width: 420px; height: 420px; background: #f59e0b; bottom: -100px; right: -80px; animation-delay: -5s; opacity: 0.18; }
+    .blob-3 { width: 340px; height: 340px; background: #7c3aed; top: 45%; left: 55%; animation-delay: -10s; opacity: 0.15; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(50px, -40px) scale(1.12); }
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Preloader / Loading Screen */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #050811;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s cubic-bezier(0.77, 0, 0.175, 1), transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #preloader.hidden {
+      opacity: 0;
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+    .loader-cap {
+      font-size: 56px;
+      animation: capBounce 1.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 24px rgba(245, 158, 11, 0.55));
+      margin-bottom: 18px;
+    }
+    @keyframes capBounce {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-14px) rotate(4deg); }
+    }
+    .loader-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #fff, var(--gold-soft), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .loader-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+    }
+    .loader-bar-wrap {
+      width: min(290px, 78vw);
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      position: relative;
+    }
+    .loader-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      border-radius: 99px;
+      box-shadow: 0 0 14px var(--gold);
+      transition: width 0.12s linear;
+    }
+    .loader-percent {
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--gold-soft);
+    }
+
+    /* Desktop Header Navigation */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(18px, 5vw, 56px);
+      background: rgba(7, 11, 20, 0.68);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #ea580c);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #070b14;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+    .brand-text span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--gold-soft);
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.28s ease;
+    }
+    .nav-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav-btn.active {
+      color: #070b14;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.32);
+    }
+
+    /* Music Toggle Button */
+    .music-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 99px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .music-btn:hover { border-color: var(--gold); color: var(--gold-soft); }
+    .music-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .music-btn.playing .music-dot {
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.5; }
+    }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      width: min(94vw, 440px);
+      background: rgba(12, 18, 34, 0.88);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 8px;
+      justify-content: space-around;
+      box-shadow: var(--shadow);
+    }
+    .bnav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .bnav-btn .ico { font-size: 1.15rem; }
+    .bnav-btn.active {
+      color: var(--gold-soft);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    /* Main Container & Page Transitions */
+    main {
+      position: relative;
+      z-index: 5;
+      padding-top: calc(var(--nav-h) + 28px);
+      padding-bottom: 96px;
+      min-height: 100vh;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-left: clamp(16px, 4vw, 32px);
+      padding-right: clamp(16px, 4vw, 32px);
+    }
+
+    .page {
+      display: none;
+      opacity: 0;
+    }
+    .page.active {
+      display: block;
+      animation: pageEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pageEnter {
+      0% { opacity: 0; transform: translateY(28px) scale(0.985); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    /* Page Transition Curtain */
+    #transition-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: linear-gradient(135deg, #0b1120, #111827);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      pointer-events: none;
+    }
+    #transition-curtain.animating {
+      animation: curtainSweep 0.55s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    @keyframes curtainSweep {
+      0% { transform: scaleY(0); transform-origin: bottom; }
+      45% { transform: scaleY(1); transform-origin: bottom; }
+      55% { transform: scaleY(1); transform-origin: top; }
+      100% { transform: scaleY(0); transform-origin: top; }
+    }
+
+    /* Stagger Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Section Headers */
+    .section-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--gold-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      margin-bottom: 10px;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.65;
+      font-size: 0.96rem;
+    }
+
+    /* HERO / BERANDA */
+    .hero {
+      min-height: calc(100vh - var(--nav-h) - 120px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 0;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #ffffff 15%, var(--gold-soft) 55%, var(--cyan) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      max-width: 640px;
+      color: #cbd5e1;
+      font-size: clamp(0.98rem, 2vw, 1.15rem);
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .btn {
+      padding: 13px 26px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #070b14;
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 820px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 16px;
+      backdrop-filter: blur(12px);
+      transition: 0.3s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .stat-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* CONTROLS (SEARCH & FILTER) */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 380px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 18px 12px 44px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.25s ease;
+    }
+    .search-box input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.14);
+    }
+    .search-box span {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.65;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 8px 16px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .chip:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.3); }
+    .chip.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* STUDENT GRID */
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .student-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease;
+    }
+    .student-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .student-card:hover {
+      transform: translateY(-8px) scale(1.015);
+      border-color: rgba(245, 158, 11, 0.45);
+      background: var(--card-hover);
+    }
+    .student-card:hover::before { opacity: 1; }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #fff;
+      border: 3px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 1;
+    }
+    .student-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+    }
+    .student-major {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+    .student-quote {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+      font-style: italic;
+    }
+
+    /* GALLERY */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      position: relative;
+      aspect-ratio: 4 / 3;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+    }
+    .gallery-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.5s ease;
+      padding: 20px;
+      text-align: center;
+    }
+    .gallery-item:hover .gallery-art { transform: scale(1.06); }
+    .gallery-art .emoji { font-size: 3rem; margin-bottom: 10px; }
+    .gallery-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 18px 16px 14px;
+      background: linear-gradient(transparent, rgba(7, 11, 20, 0.92));
+    }
+    .gallery-overlay h4 { font-size: 0.95rem; margin-bottom: 2px; }
+    .gallery-overlay span { font-size: 0.75rem; color: var(--gold-soft); font-family: 'JetBrains Mono', monospace; }
+
+    /* TIMELINE */
+    .timeline {
+      position: relative;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 22px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(var(--cyan), var(--gold), var(--purple));
+      opacity: 0.5;
+    }
+    .tl-item {
+      position: relative;
+      padding-left: 64px;
+      margin-bottom: 32px;
+    }
+    .tl-dot {
+      position: absolute;
+      left: 12px;
+      top: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 4px solid var(--gold);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.55);
+    }
+    .tl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      backdrop-filter: blur(12px);
+      transition: 0.3s ease;
+    }
+    .tl-card:hover {
+      border-color: rgba(245, 158, 11, 0.45);
+      transform: translateX(6px);
+    }
+    .tl-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .tl-card h3 { font-size: 1.18rem; margin-bottom: 8px; }
+    .tl-card p { color: var(--muted); line-height: 1.65; font-size: 0.92rem; }
+
+    /* GUESTBOOK / PESAN */
+    .wish-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .wish-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.7);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.25s ease;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group textarea { min-height: 105px; resize: vertical; }
+
+    .wish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .wish-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      animation: pageEnter 0.45s ease;
+    }
+    .wish-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .wish-meta strong { color: var(--gold-soft); font-size: 0.95rem; }
+    .wish-meta span { font-size: 0.72rem; color: var(--cyan); font-family: 'JetBrains Mono', monospace; }
+    .wish-card p { color: #e2e8f0; font-size: 0.9rem; line-height: 1.6; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(4, 7, 15, 0.8);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+    .modal-box {
+      width: min(480px, 100%);
+      background: #0f172a;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 26px;
+      padding: 32px 26px;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow);
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-box { transform: scale(1) translateY(0); }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    .modal-close:hover { background: rgba(245, 158, 11, 0.25); color: var(--gold-soft); }
+    .modal-info {
+      margin-top: 18px;
+      text-align: left;
+      background: rgba(7, 11, 20, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .modal-info div + div { margin-top: 6px; }
+    .modal-info strong { color: var(--gold-soft); }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 92px;
+      right: 24px;
+      z-index: 1200;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 99px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.35s ease;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .bottom-nav { display: flex; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .wish-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Effects -->
+  <div class="bg-glow">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <canvas id="particles"></canvas>
+
+  <!-- Loading Screen -->
+  <div id="preloader">
+    <div class="loader-cap">🎓</div>
+    <div class="loader-title">SMK Angkatan 2026</div>
+    <div class="loader-sub">Membuka Lembaran Kenangan</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar" id="loader-bar"></div>
+    </div>
+    <div class="loader-percent" id="loader-percent">0%</div>
+  </div>
+
+  <!-- Page Transition Curtain -->
+  <div id="transition-curtain"></div>
+
+  <!-- Header Navigation (Desktop) -->
+  <header class="topbar">
+    <div class="brand" onclick="navigate('home')">
+      <div class="brand-badge">26</div>
+      <div class="brand-text">
+        <strong>YEARBOOK SMK</strong>
+        <span>CLASS OF 2026</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><button class="nav-btn active" data-page="home">Beranda</button></li>
+      <li><button class="nav-btn" data-page="students">Siswa</button></li>
+      <li><button class="nav-btn" data-page="gallery">Galeri</button></li>
+      <li><button class="nav-btn" data-page="timeline">Timeline</button></li>
+      <li><button class="nav-btn" data-page="wishes">Pesan</button></li>
+    </ul>
+    <button class="music-btn" id="music-toggle" title="Putar Musik Nostalgia">
+      <span class="music-dot"></span>
+      <span id="music-label">BGM OFF</span>
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- 1. BERANDA -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <span class="eyebrow">✨ Perpisahan & Pelepasan Siswa 2026</span>
+        <h1>Tiga Tahun Cerita,<br />Selamanya Kenangan.</h1>
+        <p class="lead">
+          Selamat datang di buku tahunan digital Angkatan 2026. Tempat di mana tawa di kantin,
+          begadang praktik jurusan, perjuangan PKL, dan kebersamaan terakhir kita tersimpan rapi selamanya.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="navigate('students')">Lihat Profil Siswa</button>
+          <button class="btn btn-secondary" onclick="navigate('gallery')">Buka Galeri Momen</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num" data-count="128">0</div>
+            <div class="stat-label">Total Lulusan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" data-count="4">0</div>
+            <div class="stat-label">Jurusan Unggulan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" data-count="1095">0</div>
+            <div class="stat-label">Hari Bersama</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" data-count="2026">0</div>
+            <div class="stat-label">Tahun Kelulusan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SISWA -->
+    <section class="page" id="page-students">
+      <div class="section-head">
+        <span class="eyebrow">👥 Direktori Angkatan</span>
+        <h2>Wajah-Wajah Hebat 2026</h2>
+        <p>Klik kartu siswa untuk membaca quote lengkap, cita-cita, dan pesan perpisahan mereka.</p>
+      </div>
+
+      <div class="controls">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="student-search" placeholder="Cari nama atau panggilan..." />
+        </div>
+        <div class="filter-row" id="major-filters">
+          <button class="chip active" data-major="Semua">Semua</button>
+          <button class="chip" data-major="RPL">RPL</button>
+          <button class="chip" data-major="TKJ">TKJ</button>
+          <button class="chip" data-major="DKV">DKV</button>
+          <button class="chip" data-major="AKL">AKL</button>
+        </div>
+      </div>
+
+      <div class="student-grid" id="student-grid"></div>
+    </section>
+
+    <!-- 3. GALERI -->
+    <section class="page" id="page-gallery">
+      <div class="section-head">
+        <span class="eyebrow">📸 Album Kenangan</span>
+        <h2>Momen Yang Tak Terlupakan</h2>
+        <p>Potret perjalanan dari hari pertama MPLS hingga momen wisuda dan pelepasan.</p>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- 4. TIMELINE -->
+    <section class="page" id="page-timeline">
+      <div class="section-head">
+        <span class="eyebrow">⏳ Jejak Langkah</span>
+        <h2>Timeline 3 Tahun Bersama</h2>
+        <p>Babak demi babak yang membentuk kita menjadi versi terbaik hari ini.</p>
+      </div>
+      <div class="timeline" id="timeline-list"></div>
+    </section>
+
+    <!-- 5. PESAN & KESAN -->
+    <section class="page" id="page-wishes">
+      <div class="section-head">
+        <span class="eyebrow">💌 Buku Kenangan Digital</span>
+        <h2>Tulis Pesan & Kesanmu</h2>
+        <p>Tinggalkan jejak kata untuk teman seangkatan. Pesan yang kamu tulis akan langsung tampil di sini.</p>
+      </div>
+
+      <div class="wish-layout">
+        <form class="wish-form" id="wish-form">
+          <div class="form-group">
+            <label for="wish-name">Nama Kamu</label>
+            <input type="text" id="wish-name" placeholder="Contoh: Raka Pratama" required />
+          </div>
+          <div class="form-group">
+            <label for="wish-major">Jurusan / Kelas</label>
+            <select id="wish-major">
+              <option value="XII RPL">XII RPL</option>
+              <option value="XII TKJ">XII TKJ</option>
+              <option value="XII DKV">XII DKV</option>
+              <option value="XII AKL">XII AKL</option>
+              <option value="Guru / Alumni">Guru / Alumni</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="wish-text">Pesan & Harapan</label>
+            <textarea id="wish-text" placeholder="Tulis pesan perpisahan atau doa terbaikmu..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Pesan ✨</button>
+        </form>
+
+        <div class="wish-list" id="wish-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-page="home"><span class="ico">🏠</span><span>Home</span></button>
+    <button class="bnav-btn" data-page="students"><span class="ico">👥</span><span>Siswa</span></button>
+    <button class="bnav-btn" data-page="gallery"><span class="ico">📸</span><span>Galeri</span></button>
+    <button class="bnav-btn" data-page="timeline"><span class="ico">⏳</span><span>Cerita</span></button>
+    <button class="bnav-btn" data-page="wishes"><span class="ico">💌</span><span>Pesan</span></button>
+  </nav>
+
+  <!-- Modal Detail -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast">Pesan berhasil ditambahkan! 🎉</div>
+
+  <script>
+    // ====== SAMPLE DATA ======
+    const students = [
+      {
+        name: "Raka Pratama",
+        nick: "Raka",
+        major: "RPL",
+        color: "linear-gradient(135deg,#0284c7,#38bdf8)",
+        quote: "Error di kode bisa di-debug, tapi kenangan bareng kalian nggak mau di-reset.",
+        dream: "Full-Stack Developer & Startup Founder",
+        ig: "@rakapratama.dev",
+        msg: "Terima kasih sudah jadi tim solid saat begadang UKK!"
+      },
+      {
+        name: "Nabila Azzahra",
+        nick: "Bila",
+        major: "DKV",
+        color: "linear-gradient(135deg,#db2777,#f472b6)",
+        quote: "Hidup seperti kanvas kosong; kita yang pilih warna paling cerah.",
+        dream: "Creative Director",
+        ig: "@nabilazzhr",
+        msg: "Jangan lupa mabar desain & nongkrong lagi setelah lulus ya!"
+      },
+      {
+        name: "Dimas Saputra",
+        nick: "Dimas",
+        major: "TKJ",
+        color: "linear-gradient(135deg,#d97706,#fbbf24)",
+        quote: "Kabel LAN boleh putus, tapi silaturahmi kita jangan sampai RTO.",
+        dream: "Network Engineer",
+        ig: "@dimassptra",
+        msg: "Sukses terus buat semua anak lab komputer!"
+      },
+      {
+        name: "Siti Rahmawati",
+        nick: "Rahma",
+        major: "AKL",
+        color: "linear-gradient(135deg,#059669,#34d399)",
+        quote: "Debit dan kredit harus seimbang, sama kayak usaha dan doa kita.",
+        dream: "Auditor Profesional",
+        ig: "@sitirahma.w",
+        msg: "Bakal kangen banget sama suasana kelas pagi dan tawa sebelum ujian."
+      },
+      {
+        name: "Fajar Nugroho",
+        nick: "Fajar",
+        major: "RPL",
+        color: "linear-gradient(135deg,#4f46e5,#818cf8)",
+        quote: "Terima kasih untuk 3 tahun penuh kopi, tugas mendadak, dan tawa.",
+        dream: "Mobile App Engineer",
+        ig: "@fajarnugroho",
+        msg: "Semoga kita ketemu lagi di puncak kesuksesan masing-masing."
+      },
+      {
+        name: "Citra Lestari",
+        nick: "Citra",
+        major: "DKV",
+        color: "linear-gradient(135deg,#9333ea,#c084fc)",
+        quote: "Setiap perpisahan hanyalah awal dari halaman baru yang lebih indah.",
+        dream: "UI/UX Designer",
+        ig: "@citralestari_",
+        msg: "Sampai jumpa di reuni pertama kita nanti!"
+      },
+      {
+        name: "Bagas Mahendra",
+        nick: "Bagas",
+        major: "TKJ",
+        color: "linear-gradient(135deg,#e11d48,#fb7185)",
+        quote: "Bukan soal seberapa cepat kita lulus, tapi siapa yang menemani prosesnya.",
+        dream: "Cyber Security Specialist",
+        ig: "@bagasmhndra",
+        msg: "Respect buat seluruh guru dan teman-teman Angkatan 2026!"
+      },
+      {
+        name: "Putri Maharani",
+        nick: "Putri",
+        major: "AKL",
+        color: "linear-gradient(135deg,#0d9488,#2dd4bf)",
+        quote: "Tetap rendah hati saat berhasil, tetap semangat saat memulai.",
+        dream: "Financial Analyst",
+        ig: "@putrimhrn",
+        msg: "Jangan sombong ya kalau nanti sudah sukses di kota masing-masing."
+      }
+    ];
+
+    const galleryItems = [
+      { title: "Hari Pertama MPLS", date: "Juli 2023", emoji: "🎒", bg: "linear-gradient(135deg,#1e3a8a,#0284c7)", desc: "Awal mula kita saling mengenal, masih malu-malu dengan seragam putih abu yang baru." },
+      { title: "Praktik & Begadang UKK", date: "Februari 2026", emoji: "💻", bg: "linear-gradient(135deg,#312e81,#6366f1)", desc: "Momen paling menegangkan sekaligus membanggakan saat menyelesaikan proyek akhir jurusan." },
+      { title: "Classmeeting & Futsal", date: "Desember 2024", emoji: "🏆", bg: "linear-gradient(135deg,#78350f,#f59e0b)", desc: "Teriakan suporter dari pinggir lapangan yang bikin suasana sekolah pecah!" },
+      { title: "Kunjungan Industri & PKL", date: "Oktober 2025", emoji: "🚌", bg: "linear-gradient(135deg,#064e3b,#10b981)", desc: "Belajar langsung dunia kerja dan menabung pengalaman nyata sebelum lulus." },
+      { title: "Foto Buku Tahunan", date: "Maret 2026", emoji: "📸", bg: "linear-gradient(135deg,#701a75,#d946ef)", desc: "Satu frame penuh senyuman yang bakal kita lihat lagi puluhan tahun dari sekarang." },
+      { title: "Malam Perpisahan 2026", date: "Mei 2026", emoji: "🎓", bg: "linear-gradient(135deg,#0f172a,#ca8a04)", desc: "Pelukan hangat, tawa bercampur haru, dan janji untuk tetap saling mengingat." }
+    ];
+
+    const timelineData = [
+      { year: "2023 — KELAS X", title: "Awal Perjalanan & MPLS", desc: "Dari orang asing yang duduk bersebelahan di aula, perlahan berubah menjadi satu keluarga besar yang penuh cerita." },
+      { year: "2024 — KELAS XI", title: "Praktik Jurusan & PKL", desc: "Pertama kali merasakan serunya dunia industri, tantangan nyata, dan solidnya saling membantu menyelesaikan laporan." },
+      { year: "2025 — KELAS XII", title: "Perjuangan Ujian & UKK", desc: "Fase tersibuk sepanjang masa sekolah: tugas menumpuk, simulasi ujian, dan malam-malam panjang yang penuh tekad." },
+      { year: "2026 — KELULUSAN", title: "Babak Baru Dimulai", desc: "Toga dipakai, senyum mengembang. Kita berpisah di gerbang sekolah untuk mengejar mimpi masing-masing." }
+    ];
+
+    const defaultWishes = [
+      { name: "Andi Wijaya", major: "XII RPL", text: "Sukses selalu Angkatan 2026! Semoga ilmu dan persahabatan kita terus abadi." },
+      { name: "Maya Puspita", major: "XII DKV", text: "Makasih buat tawa setiap jam istirahat di kantin. Sampai jumpa di reuni nanti!" },
+      { name: "Pak Hendra (Wali Kelas)", major: "Guru / Alumni", text: "Bapak bangga pada kalian semua. Jadilah pribadi yang jujur, tangguh, dan selalu bermanfaat." }
+    ];
+
+    // ====== PRELOADER ======
+    let loadVal = 0;
+    const loaderBar = document.getElementById('loader-bar');
+    const loaderPercent = document.getElementById('loader-percent');
+    const preloader = document.getElementById('preloader');
+
+    const loadTimer = setInterval(() => {
+      loadVal += Math.floor(Math.random() * 14) + 8;
+      if (loadVal >= 100) {
+        loadVal = 100;
+        clearInterval(loadTimer);
+        loaderBar.style.width = '100%';
+        loaderPercent.textContent = '100%';
+        setTimeout(() => {
+          preloader.classList.add('hidden');
+          animateCounters();
+        }, 380);
+      } else {
+        loaderBar.style.width = loadVal + '%';
+        loaderPercent.textContent = loadVal + '%';
+      }
+    }, 95);
+
+    // ====== PAGE NAVIGATION + CURTAIN TRANSITION ======
+    const curtain = document.getElementById('transition-curtain');
+    let currentPage = 'home';
+
+    function navigate(pageId) {
+      if (pageId === currentPage) return;
+      curtain.classList.remove('animating');
+      void curtain.offsetWidth;
+      curtain.classList.add('animating');
+
+      setTimeout(() => {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + pageId).classList.add('active');
+
+        document.querySelectorAll('.nav-btn, .bnav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.page === pageId);
+        });
+
+        currentPage = pageId;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        triggerStagger();
+      }, 250);
+    }
+
+    document.querySelectorAll('.nav-btn, .bnav-btn').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.dataset.page));
+    });
+
+    // ====== COUNT UP STATS ======
+    function animateCounters() {
+      document.querySelectorAll('.stat-num').forEach(el => {
+        const target = +el.dataset.count;
+        const duration = 1200;
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const ease = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(ease * target);
+          if (progress < 1) requestAnimationFrame(step);
+          else el.textContent = target;
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // ====== RENDER STUDENTS ======
+    let activeMajor = 'Semua';
+    const studentGrid = document.getElementById('student-grid');
+    const searchInput = document.getElementById('student-search');
+
+    function getInitials(name) {
+      return name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+    }
+
+    function renderStudents() {
+      const q = searchInput.value.toLowerCase().trim();
+      const filtered = students.filter(s => {
+        const matchMajor = activeMajor === 'Semua' || s.major === activeMajor;
+        const matchQuery = s.name.toLowerCase().includes(q) || s.nick.toLowerCase().includes(q);
+        return matchMajor && matchQuery;
+      });
+
+      if (!filtered.length) {
+        studentGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0;">Siswa tidak ditemukan.</p>`;
+        return;
+      }
+
+      studentGrid.innerHTML = filtered.map((s, idx) => `
+        <article class="student-card reveal" style="transition-delay:${idx * 50}ms" onclick='openStudentModal(${JSON.stringify(s).replace(/'/g, "&#39;")})'>
+          <div class="avatar" style="background:${s.color}">${getInitials(s.name)}</div>
+          <h3>${s.name}</h3>
+          <span class="student-major">XII ${s.major}</span>
+          <p class="student-quote">"${s.quote}"</p>
+        </article>
+      `).join('');
+      triggerStagger();
+    }
+
+    searchInput.addEventListener('input', renderStudents);
+    document.querySelectorAll('#major-filters .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#major-filters .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeMajor = chip.dataset.major;
+        renderStudents();
+      });
+    });
+
+    // ====== RENDER GALLERY ======
+    const galleryGrid = document.getElementById('gallery-grid');
+    galleryGrid.innerHTML = galleryItems.map((g, i) => `
+      <div class="gallery-item reveal" style="transition-delay:${i * 70}ms" onclick='openGalleryModal(${JSON.stringify(g).replace(/'/g, "&#39;")})'>
+        <div class="gallery-art" style="background:${g.bg}">
+          <div class="emoji">${g.emoji}</div>
+        </div>
+        <div class="gallery-overlay">
+          <h4>${g.title}</h4>
+          <span>${g.date}</span>
+        </div>
+      </div>
+    `).join('');
+
+    // ====== RENDER TIMELINE ======
+    const timelineList = document.getElementById('timeline-list');
+    timelineList.innerHTML = timelineData.map((t, i) => `
+      <div class="tl-item reveal" style="transition-delay:${i * 90}ms">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <span class="tl-year">${t.year}</span>
+          <h3>${t.title}</h3>
+          <p>${t.desc}</p>
+        </div>
+      </div>
+    `).join('');
+
+    // ====== GUESTBOOK / WISHES (LOCAL STORAGE) ======
+    const wishList = document.getElementById('wish-list');
+    const wishForm = document.getElementById('wish-form');
+
+    function loadWishes() {
+      const saved = JSON.parse(localStorage.getItem('smk_yearbook_wishes_2026') || 'null');
+      return saved || defaultWishes;
+    }
+
+    function renderWishes() {
+      const items = loadWishes();
+      wishList.innerHTML = items.map(w => `
+        <div class="wish-card">
+          <div class="wish-meta">
+            <strong>${escapeHtml(w.name)}</strong>
+            <span>${escapeHtml(w.major)}</span>
+          </div>
+          <p>${escapeHtml(w.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    wishForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('wish-name').value.trim();
+      const major = document.getElementById('wish-major').value;
+      const text = document.getElementById('wish-text').value.trim();
+      if (!name || !text) return;
+
+      const updated = [{ name, major, text }, ...loadWishes()];
+      localStorage.setItem('smk_yearbook_wishes_2026', JSON.stringify(updated));
+      wishForm.reset();
+      renderWishes();
+      showToast('Pesan kenangan berhasil dikirim! ✨');
+    });
+
+    // ====== MODAL ======
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modal-content');
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+    function openStudentModal(s) {
+      modalContent.innerHTML = `
+        <div class="avatar" style="width:96px;height:96px;font-size:2rem;background:${s.color}">${getInitials(s.name)}</div>
+        <h3 style="font-size:1.4rem;margin-bottom:6px;">${s.name}</h3>
+        <span class="student-major">XII ${s.major} • ${s.ig}</span>
+        <p style="font-style:italic;color:#e2e8f0;margin:12px 0;line-height:1.6;">"${s.quote}"</p>
+        <div class="modal-info">
+          <div><strong>Cita-cita:</strong> ${s.dream}</div>
+          <div><strong>Pesan Perpisahan:</strong> ${s.msg}</div>
+        </div>
+      `;
+      modal.classList.add('open');
+    }
+
+    function openGalleryModal(g) {
+      modalContent.innerHTML = `
+        <div style="height:190px;border-radius:16px;background:${g.bg};display:grid;place-items:center;font-size:4.2rem;margin-bottom:18px;">
+          ${g.emoji}
+        </div>
+        <span class="student-major">${g.date}</span>
+        <h3 style="font-size:1.35rem;margin:8px 0;">${g.title}</h3>
+        <p style="color:var(--muted);line-height:1.65;">${g.desc}</p>
+      `;
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    // ====== TOAST ======
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ====== STAGGER REVEAL ======
+    function triggerStagger() {
+      const activePage = document.querySelector('.page.active');
+      if (!activePage) return;
+      activePage.querySelectorAll('.reveal').forEach(el => {
+        el.classList.remove('show');
+        requestAnimationFrame(() => el.classList.add('show'));
+      });
+    }
+
+    // ====== SOFT AMBIENT MUSIC (WEB AUDIO API) ======
+    let audioCtx = null;
+    let musicInterval = null;
+    let isPlaying = false;
+    const musicBtn = document.getElementById('music-toggle');
+    const musicLabel = document.getElementById('music-label');
+    const chords = [
+      [261.63, 329.63, 392.00], // C
+      [220.00, 261.63, 329.63], // Am
+      [174.61, 220.00, 261.63], // F
+      [196.00, 246.94, 293.66]  // G
+    ];
+    let chordIdx = 0;
+
+    function playChord() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      chords[chordIdx].forEach(freq => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.025, now + 0.6);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 2.9);
+      });
+      chordIdx = (chordIdx + 1) % chords.length;
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        playChord();
+        musicInterval = setInterval(playChord, 3000);
+        isPlaying = true;
+        musicBtn.classList.add('playing');
+        musicLabel.textContent = 'BGM ON';
+      } else {
+        clearInterval(musicInterval);
+        isPlaying = false;
+        musicBtn.classList.remove('playing');
+        musicLabel.textContent = 'BGM OFF';
+      }
+    });
+
+    // ====== FLOATING PARTICLES CANVAS ======
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let dots = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 42; i++) {
+      dots.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.8,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        a: Math.random() * 0.5 + 0.15
+      });
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      dots.forEach(d => {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.x < 0) d.x = canvas.width;
+        if (d.x > canvas.width) d.x = 0;
+        if (d.y < 0) d.y = canvas.height;
+        if (d.y > canvas.height) d.y = 0;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(252, 211, 77, ${d.a})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+
+    // Init
+    renderStudents();
+    renderWishes();
+  </script>
+</body>
+</html>
